@@ -181,7 +181,7 @@ describe('history and restarts', () => {
         return anvil.publicClient.getLogs(args)
       },
     } as PublicClient
-    const { monitor } = makeMonitor(fx, { stateFile: tempStateFile(), channel, publicClient: strict, settings: { maxLogRange: 40 } })
+    const { monitor } = makeMonitor(fx, { stateFile: tempStateFile(), channel, publicClient: strict, settings: { maxLogRange: 40, maxChunksPerTick: 1000 } })
     for (let i = 0; i < 3; i++) await pay(fx, fx.payees[0], 2n)
     const { events } = await monitor.tick()
     assert.equal(kinds(channel, 'payment').length, 3)
@@ -211,5 +211,23 @@ describe('blocked payment reports', () => {
     await monitor.reportBlocked(report)
     await monitor.reportBlocked(report)
     assert.equal(kinds(channel, 'blocked').length, 1)
+  })
+})
+
+describe('payments waiting for the owner', () => {
+  test('each request alerts once, with what it is and why, and never counts as blocked', async () => {
+    const fx = await setupErc20Vault(anvil)
+    const channel = memoryChannel()
+    const { monitor } = makeMonitor(fx, { stateFile: tempStateFile(), channel, settings: { blocked: { n: 2, windowMinutes: 10 } } })
+    const report = { id: '0xabc', to: fx.payees[0], amount: '8 USDC', category: 'api-calls', reasons: ['above_ceiling', 'verdict_warn'], expiresAt: '2026-12-06T16:00:00.000Z' }
+    for (let i = 0; i < 3; i++) await monitor.reportApproval(report)
+    await monitor.reportApproval({ ...report, id: '0xdef' })
+    const alerts = kinds(channel, 'approval')
+    assert.equal(alerts.length, 2)
+    assert.equal(alerts[0]?.severity, 'warning')
+    assert.match(alerts[0]?.body ?? '', /above the per-payment limit and the trust check flagged it/)
+    // Asking for approval is not a refused payment: it must not feed the blocked-burst rule.
+    assert.equal(kinds(channel, 'blocked').length, 0)
+    assert.equal(kinds(channel, 'blocked_repeated').length, 0)
   })
 })

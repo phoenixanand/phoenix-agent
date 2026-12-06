@@ -23,7 +23,10 @@
       "@/*": ["./src/*"],
       "@config": ["./config/index.ts"],
       "@phoenix/adapters": ["./packages/adapters/src/index.ts"],
+      "@phoenix/abis": ["./packages/adapters/src/generated/abis.ts"],
       "@phoenix/common": ["./packages/common/src/index.ts"],
+      "@phoenix/trust": ["./packages/trust/src/index.ts"],
+      "@phoenix/x402": ["./packages/x402/src/index.ts"],
       "viem/_types/*": ["./node_modules/viem/_types/*"],
       "/home/runner/_work/stablecoin-kits-private/stablecoin-kits-private/node_modules/viem/_types/accounts/index.d.ts": [
         "./node_modules/viem/_types/accounts/index.d.ts"
@@ -34,6 +37,6 @@
       ]
     }
   },
-  "include": ["src", "scripts", "config", "packages", "services"]
+  "include": ["src", "scripts", "config", "packages", "services", "apps"]
 }
 

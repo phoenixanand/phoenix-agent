@@ -1,0 +1,111 @@
+{
+  "network": "arc-testnet",
+  "chainId": 5042002,
+  "kind": "erc20",
+  "unit": "USDC",
+  "vault": {
+    "address": "0x7b77572fd8fbe715c5b4973192e8d41ba4bedbe2",
+    "url": "https://explorer.testnet.arc.io/address/0x7b77572fd8fbe715c5b4973192e8d41ba4bedbe2"
+  },
+  "roles": {
+    "owner": "0x549748Fa715A6639c143f33D94f335ebfB8bA19f",
+    "operator": "0xCd0A4015FCf356b71B5d8C257DeC25d1d29aeD82",
+    "guardian": "0xBEee6CCCbD3F9096Fc55148eB48e02C13923b7b5"
+  },
+  "deployment": {
+    "txHash": "0xe494670ae2d9a00d3783fce7224494ee6ca4b28f825dd9a323fb5b6bff15262a",
+    "txUrl": "https://explorer.testnet.arc.io/tx/0xe494670ae2d9a00d3783fce7224494ee6ca4b28f825dd9a323fb5b6bff15262a",
+    "block": "75919868",
+    "at": "2026-12-06T14:07:14.725Z"
+  },
+  "limits": {
+    "perPaymentCeiling": "5",
+    "hourlyCap": "10",
+    "dailyCap": "15",
+    "categories": [
+      {
+        "name": "api-calls",
+        "cap": "15"
+      }
+    ],
+    "sessionExpiry": 1797170817
+  },
+  "smoke": {
+    "ranAt": "2026-12-06T14:07:59.394Z",
+    "passed": true,
+    "steps": [
+      {
+        "name": "allow test payee",
+        "ok": true,
+        "detail": "0x549748Fa715A6639c143f33D94f335ebfB8bA19f",
+        "txHash": "0x4f59bffd5ffff133239411ac71647b2ccc28adef26c1551a25f36987082bfefd",
+        "txUrl": "https://explorer.testnet.arc.io/tx/0x4f59bffd5ffff133239411ac71647b2ccc28adef26c1551a25f36987082bfefd"
+      },
+      {
+        "name": "fund vault",
+        "ok": true,
+        "detail": "0.1 x 4",
+        "txHash": "0x4c15f29b3d41e8173983ace8f367f367531bed52766ac3245ed89dd872535f6c",
+        "txUrl": "https://explorer.testnet.arc.io/tx/0x4c15f29b3d41e8173983ace8f367f367531bed52766ac3245ed89dd872535f6c"
+      },
+      {
+        "name": "pay within limits",
+        "ok": true,
+        "detail": "vault balance fell by 0.1",
+        "txHash": "0x84918c807a68d4edc8442b4b4d8c79f061ca45b13385f0fa4206fe88e2d10d54",
+        "txUrl": "https://explorer.testnet.arc.io/tx/0x84918c807a68d4edc8442b4b4d8c79f061ca45b13385f0fa4206fe88e2d10d54"
+      },
+      {
+        "name": "payment above the ceiling",
+        "ok": true,
+        "detail": "refused with AboveCeiling"
+      },
+      {
+        "name": "unknown category",
+        "ok": true,
+        "detail": "refused with UnknownCategory"
+      },
+      {
+        "name": "payee not on the allowlist",
+        "ok": true,
+        "detail": "refused with PayeeNotAllowed"
+      },
+      {
+        "name": "guardian freezes the vault",
+        "ok": true,
+        "detail": "frozen",
+        "txHash": "0x12d310a702a06e8c00c4ce9f13963323623e857b7378992d90d658b81e9be09e",
+        "txUrl": "https://explorer.testnet.arc.io/tx/0x12d310a702a06e8c00c4ce9f13963323623e857b7378992d90d658b81e9be09e"
+      },
+      {
+        "name": "payment while frozen",
+        "ok": true,
+        "detail": "refused with VaultFrozen"
+      },
+      {
+        "name": "owner unfreezes the vault",
+        "ok": true,
+        "detail": "unfrozen",
+        "txHash": "0x0ba7e9d26be06125b47d97a83adb441b033dbe9ed0922a46047eb3ff51cadac9",
+        "txUrl": "https://explorer.testnet.arc.io/tx/0x0ba7e9d26be06125b47d97a83adb441b033dbe9ed0922a46047eb3ff51cadac9"
+      },
+      {
+        "name": "pay after unfreeze",
+        "ok": true,
+        "detail": "accepted",
+        "txHash": "0x5c7ac10d1c3e846db5b09ed5e1a717b6be66fb88159e47968ce2f4339a3abfd3",
+        "txUrl": "https://explorer.testnet.arc.io/tx/0x5c7ac10d1c3e846db5b09ed5e1a717b6be66fb88159e47968ce2f4339a3abfd3"
+      }
+    ]
+  },
+  "live": {
+    "checkedAt": "2026-12-06T15:10:00.002Z",
+    "blockNumber": "75927354",
+    "codePresent": true,
+    "deployTxSucceeded": true,
+    "owner": "0x549748Fa715A6639c143f33D94f335ebfB8bA19f",
+    "operator": "0xCd0A4015FCf356b71B5d8C257DeC25d1d29aeD82",
+    "guardian": "0xBEee6CCCbD3F9096Fc55148eB48e02C13923b7b5",
+    "frozen": false
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@phoenix/trust",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reads the ERC-8004 identity registry, checks that an agent's registered wallet is the vault operator (KYA), and fetches agent registration files safely.",
+  "dependencies": { "viem": "2.57.5" }
+}

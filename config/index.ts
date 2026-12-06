@@ -113,6 +113,8 @@ export function validateConfig(cfg: NetworkConfig): void {
     fail('x402.facilitatorUrl must be https')
   }
   if (cfg.faucetUrl !== null && !/^https:\/\//.test(cfg.faucetUrl)) fail('faucetUrl must be https')
+  if (cfg.mirrorNodeUrl !== null && !/^https:\/\//.test(cfg.mirrorNodeUrl)) fail('mirrorNodeUrl must be https')
+  if (cfg.x402?.kind === 'hedera-exact' && cfg.mirrorNodeUrl === null) fail('x402 kind hedera-exact needs mirrorNodeUrl')
 }
 
 // ---- require* helpers: a null value on a path that needs it is an error, never a guess ----

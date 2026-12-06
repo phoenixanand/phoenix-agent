@@ -58,4 +58,6 @@ export const hederaTestnet: NetworkConfig = {
   // TODO-VERIFY: portal.hedera.com blocks scripted requests, so this link was not fetched.
   // It is the faucet named in the @x402/hedera package README.
   faucetUrl: 'https://portal.hedera.com/faucet',
+  // Account lookups by id or EVM address. Checked 2026-12-06: the operator, owner and fee payer accounts all resolve.
+  mirrorNodeUrl: 'https://testnet.mirrornode.hedera.com',
 }

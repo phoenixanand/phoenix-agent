@@ -9,7 +9,7 @@ import {
 } from '@phoenix/common'
 import type { Freezer } from './freezer'
 import type { Monitor } from './monitor'
-import type { BlockedReport } from './rules'
+import type { ApprovalReport, BlockedReport } from './rules'
 
 export interface ServerOptions {
   cfg: NetworkConfig
@@ -75,6 +75,22 @@ export function startServer(o: ServerOptions): Promise<RunningServer> {
           o.logger.error('freeze request failed', { error: err instanceof Error ? err.message : 'unknown' })
           throw new HttpError(502, 'freeze_failed', 'the freeze transaction failed, freeze by hand from the owner wallet')
         }
+      },
+
+      'POST /internal/approval': async (ctx) => {
+        if (!bearerMatches(ctx.headers, o.internalSecret)) throw new HttpError(401, 'unauthorized', 'missing or wrong secret')
+        const b = (ctx.body ?? {}) as Record<string, unknown>
+        const reasons = Array.isArray(b.reasons) ? b.reasons.filter((r): r is string => typeof r === 'string').slice(0, 4).map((r) => r.slice(0, 40)) : []
+        const report: ApprovalReport = {
+          id: text(b.id, 'id', 80),
+          to: text(b.to, 'to', 64),
+          amount: text(b.amount, 'amount', 64),
+          category: text(b.category, 'category', 64),
+          reasons,
+          expiresAt: text(b.expiresAt, 'expiresAt', 40),
+        }
+        await o.monitor.reportApproval(report)
+        return { status: 202, body: { accepted: true } }
       },
 
       'POST /internal/blocked': async (ctx) => {

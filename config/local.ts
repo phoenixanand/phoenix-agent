@@ -23,4 +23,5 @@ export const local: NetworkConfig = {
   x402: null,
   rpc: { maxLogRange: 10_000, pollIntervalMs: 1000 },
   faucetUrl: null,
+  mirrorNodeUrl: null,
 }

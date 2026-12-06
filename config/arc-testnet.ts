@@ -37,7 +37,7 @@ export const arcTestnet: NetworkConfig = {
   x402: {
     kind: 'gateway-nanopayments',
     network: 'eip155:5042002',
-    facilitatorUrl: null, // TODO-VERIFY: testnet Gateway facilitator URL, confirmed in phase 11
+    facilitatorUrl: 'https://gateway-api-testnet.circle.com', // GET /v1/x402/supported lists eip155:5042002 (checked 2026-12-06)
   },
   rpc: {
     // Docs say 10,000. An explicit toBlock span of 8,000 passed; 9,999 plus "latest" drift failed.
@@ -45,4 +45,5 @@ export const arcTestnet: NetworkConfig = {
     pollIntervalMs: 12_000,
   },
   faucetUrl: 'https://faucet.circle.com',
+  mirrorNodeUrl: null,
 }

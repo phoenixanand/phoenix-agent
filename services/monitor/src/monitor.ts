@@ -7,8 +7,10 @@ import type { Freezer } from './freezer'
 import {
   alertsFor,
   autoFreezeAlert,
+  approvalNeededAlert,
   blockedAlert,
   repeatedBlockedAlert,
+  type ApprovalReport,
   type BlockedReport,
   type ChainEvent,
   type RuleContext,
@@ -98,7 +100,8 @@ export class Monitor {
   /** Read new events once. Safe to call repeatedly: the cursor and alert keys prevent repeats. */
   async tick(): Promise<{ events: number; cursor: bigint }> {
     const { settings, publicClient, logger } = this.o
-    const head = await publicClient.getBlockNumber()
+    // cacheTime 0: viem otherwise reuses a block number for a few seconds, which hides new blocks.
+    const head = await publicClient.getBlockNumber({ cacheTime: 0 })
     this.head = head
     const safeHead = head > settings.confirmations ? head - settings.confirmations : 0n
 
@@ -218,6 +221,12 @@ export class Monitor {
       logger.error('auto-freeze failed', { error: message })
       await dispatcher.dispatch(autoFreezeAlert(subject, count, settings.autoFreeze.windowMinutes, bucket, false, message))
     }
+  }
+
+  /** A payment is waiting for the owner. One alert per request, and it never counts as a blocked payment. */
+  async reportApproval(report: ApprovalReport): Promise<void> {
+    await this.o.dispatcher.dispatch(approvalNeededAlert(report))
+    this.o.store.save()
   }
 
   /** A payment the API refused after a dry run. Raises an alert, and a critical one if it keeps happening. */

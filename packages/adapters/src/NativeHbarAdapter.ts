@@ -3,7 +3,7 @@ import { requirePaymentAsset, type NetworkConfig } from '@config'
 import { categoryId } from './category'
 import { nativeVaultAbi } from './generated/abis'
 import { AdapterError, explainRevert, isContractRevert } from './revert'
-import { vaultUnits, type DryRunResult, type PaymentAdapter, type TxResult, type VaultUnits, type Weibar } from './types'
+import { vaultUnits, type ApprovedPayment, type DryRunResult, type PaymentAdapter, type TxResult, type VaultUnits, type Weibar } from './types'
 import { rpcValueScale, vaultUnitsToWeibar, weibarToVaultUnits } from './units'
 
 export interface NativeAdapterDeps {
@@ -67,6 +67,42 @@ export class NativeHbarAdapter implements PaymentAdapter {
         abi: nativeVaultAbi,
         functionName: 'pay',
         args: [to, amount, categoryId(category)],
+        account,
+      })
+      return { ok: true }
+    } catch (err) {
+      if (isContractRevert(err)) return { ok: false, revert: explainRevert(err) }
+      throw this.wrap('dry-run', err)
+    }
+  }
+
+  async payApproved(approval: ApprovedPayment): Promise<TxResult> {
+    const { wallet, account } = this.signer(this.deps.operatorClient, 'operator')
+    await this.verify()
+    const { publicClient, vault } = this.deps
+    try {
+      const { request } = await publicClient.simulateContract({
+        address: vault,
+        abi: nativeVaultAbi,
+        functionName: 'payApproved',
+        args: [approval.to, approval.amount, categoryId(approval.category), approval.nonce, approval.deadline, approval.signature],
+        account,
+      })
+      return await this.send(() => wallet.writeContract(request))
+    } catch (err) {
+      throw this.wrap('payApproved', err)
+    }
+  }
+
+  async dryRunApproved(approval: ApprovedPayment): Promise<DryRunResult> {
+    const { account } = this.signer(this.deps.operatorClient, 'operator')
+    await this.verify()
+    try {
+      await this.deps.publicClient.simulateContract({
+        address: this.deps.vault,
+        abi: nativeVaultAbi,
+        functionName: 'payApproved',
+        args: [approval.to, approval.amount, categoryId(approval.category), approval.nonce, approval.deadline, approval.signature],
         account,
       })
       return { ok: true }

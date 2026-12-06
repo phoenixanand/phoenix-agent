@@ -150,6 +150,32 @@ export function blockedAlert(report: BlockedReport): Alert {
   }
 }
 
+export interface ApprovalReport {
+  id: string
+  to: string
+  amount: string
+  category: string
+  reasons: string[]
+  expiresAt: string
+}
+
+const REASON_TEXT: Record<string, string> = {
+  above_ceiling: 'it is above the per-payment limit',
+  verdict_warn: 'the trust check flagged it',
+}
+
+export function approvalNeededAlert(report: ApprovalReport): Alert {
+  const why = report.reasons.map((r) => REASON_TEXT[r] ?? r).join(' and ')
+  return {
+    key: `approval-needed:${report.id}`,
+    severity: 'warning',
+    kind: 'approval',
+    title: 'A payment is waiting for your approval',
+    body: `The agent wants to pay ${short(report.to)} ${report.amount} under "${report.category}", and ${why}. Open the dashboard and sign to approve it or reject it.`,
+    fields: { Payee: report.to, Amount: report.amount, Category: report.category, Expires: report.expiresAt },
+  }
+}
+
 export function repeatedBlockedAlert(count: number, windowMinutes: number, bucket: number): Alert {
   return {
     key: `blocked-repeated:${windowMinutes}:${bucket}`,

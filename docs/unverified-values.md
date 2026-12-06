@@ -16,9 +16,20 @@ Checked on 2026-12-06 against the live RPCs, the Hedera testnet mirror node, doc
 | ERC-8004 Validation | `0x8004Cb1B…4272` | same | Live proxy, `getIdentityRegistry()` returns the Identity address |
 | Registry implementations | identical on both chains | identical on both chains | Same implementation addresses and code hashes |
 | Arc features | Gateway, CCTP (domain 26), Memo, Multicall3From | none | docs.arc.io |
-| Hedera x402 facilitator | n/a | `https://x402.org/facilitator` | `/supported` lists `exact` on `hedera:testnet` |
+| Arc x402 facilitator | `https://gateway-api-testnet.circle.com` | n/a | `GET /v1/x402/supported` lists `exact` on `eip155:5042002` with the `GatewayWalletBatched` scheme, USDC `0x3600…0000`, and a 7-day minimum authorization validity |
+| Hedera x402 facilitator | n/a | `https://x402.org/facilitator` | `/supported` lists `exact` on `hedera:testnet` with fee payer `0.0.9185802` (checked again 2026-12-06). It does not list `transferExecutor`. |
+| Hedera x402 asset | n/a | HBAR (`0.0.0`) | The operator and owner accounts exist on the mirror node and neither holds the USDC token association |
+| Hedera mirror node | n/a | `https://testnet.mirrornode.hedera.com` | Resolves the operator (`0.0.11763505`), owner (`0.0.11759180`) and fee payer accounts |
 | `eth_getLogs` limit | Explicit 8,000-block span accepted; docs say 10,000 | 1,000 blocks unfiltered (1,001 rejected) | Probed live |
 | `@x402/hedera`, `@x402/core` | n/a | both 2.33.0 on npm | npm registry |
+
+## Re-checked for step 8 (agent identity)
+
+On 2026-12-06 the identity registry was read live on both networks: `getVersion()` returns 2.0.0, `ownerOf`, `tokenURI` and `getAgentWallet` answer for real agents (Arc agent 22, Hedera agent 0), and an unknown id reverts. Agent ids start at 0. The Reputation and Validation registries were also re-read (`getIdentityRegistry()` returns the Identity address on Hedera). Public IPFS gateways answered 429 to the sandbox, so registration files are loaded through a gateway you can set (`IPFS_GATEWAY_URL`).
+
+## Re-checked for step 9 (reputation)
+
+On 2026-12-06: both networks answer `getClients`, `readAllFeedback`, `getAgentValidations` and `getValidationStatus`. Historical reads (`eth_call` at an old block) work on both, which is how an agent's registration time is found. Real feedback on both testnets uses custom tags (`response_speed`, `payment_reliability`, `trade_execution`, `hackathon_demo`, `mediationSuccess`), not the tags in the draft standard, so most live agents score at the neutral midpoint until their tags are added with `TRUST_FEEDBACK_TAGS`. One call that returns all feedback for an agent with 1,315 reviewers runs out of gas, so reviewers are read 25 at a time. The Arc public node rate-limits bursts; the sandbox RPC proxy is used when it is available.
 
 ## Corrected input
 
@@ -33,7 +44,6 @@ Checked on 2026-12-06 against the live RPCs, the Hedera testnet mirror node, doc
 
 1. **HashScan paths** (`/transaction/` and `/contract/`). HashScan is a single-page app and returns 404 to scripts, so I could not check them. The deploy and smoke scripts print links built from them (see `docs/deployments.md`); please open one to confirm.
 2. **Hedera faucet URL** (`https://portal.hedera.com/faucet`). The site blocks scripted requests. The URL comes from the `@x402/hedera` README.
-3. **Arc Gateway facilitator URL** for x402. Confirmed in phase 11. Arc x402 stays off until then.
 
 ## Trust assumptions to carry forward
 

@@ -1,0 +1,45 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Phoenix agent trust-check",
+    "version": "1.0.0",
+    "description": "Pay per call for a verdict (ALLOW, WARN or DENY) and a 0 to 1000 reputation score for an ERC-8004 agent, with the reasons. Payment is an x402 micropayment: a gasless USDC nanopayment through Circle Gateway on Arc, or HBAR on Hedera."
+  },
+  "paths": {
+    "/trust-check/{agentId}": {
+      "get": {
+        "summary": "Check one agent",
+        "x-price": "0.01",
+        "x-asset": "USDC",
+        "x-network": "eip155:5042002",
+        "x-pay-to": "0x549748Fa715A6639c143f33D94f335ebfB8bA19f",
+        "parameters": [
+          {
+            "name": "agentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{1,18}$"
+            },
+            "description": "The ERC-8004 agent id."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The verdict and score."
+          },
+          "400": {
+            "description": "The agent id is not a whole number. Nothing was charged."
+          },
+          "402": {
+            "description": "Payment required. The PAYMENT-REQUIRED header lists the price and where to pay."
+          },
+          "503": {
+            "description": "The lookup service is not reachable. Nothing was charged."
+          }
+        }
+      }
+    }
+  }
+}

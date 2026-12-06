@@ -64,7 +64,7 @@ export class VaultIndex {
 
   private async scan(): Promise<void> {
     const { publicClient, vault, startBlock, lookback } = this.deps
-    const head = await publicClient.getBlockNumber()
+    const head = await publicClient.getBlockNumber({ cacheTime: 0 })
     this.head = head
     if (this.lastBlock === null) {
       const start = startBlock ?? (head > lookback ? head - lookback : 0n)

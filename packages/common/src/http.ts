@@ -21,6 +21,8 @@ export interface RequestCtx {
   headers: IncomingHttpHeaders
   body: unknown
   ip: string
+  /** Values of ":name" segments in the matched route, for example "GET /agents/:agentId". */
+  params: Record<string, string>
 }
 export interface HttpResult {
   status: number
@@ -51,6 +53,33 @@ export function bearerMatches(headers: IncomingHttpHeaders, expected: string | u
   const header = headers.authorization
   if (typeof header !== 'string' || !header.startsWith('Bearer ')) return false
   return timingSafeEqual(digest(header.slice(7).trim()), digest(expected))
+}
+
+/** Finds the handler for a request: an exact "METHOD /path" first, then routes with ":name" segments. */
+export function matchRoute(routes: Routes, method: string, pathname: string): { handler: Handler; params: Record<string, string> } | null {
+  const exact = routes[`${method} ${pathname}`]
+  if (exact) return { handler: exact, params: {} }
+  const parts = pathname.split('/')
+  for (const [key, handler] of Object.entries(routes)) {
+    const space = key.indexOf(' ')
+    if (key.slice(0, space) !== method || !key.includes(':')) continue
+    const pattern = key.slice(space + 1).split('/')
+    if (pattern.length !== parts.length) continue
+    const params: Record<string, string> = {}
+    const ok = pattern.every((seg, i) => {
+      const part = parts[i] ?? ''
+      if (!seg.startsWith(':')) return seg === part
+      if (part === '') return false
+      try {
+        params[seg.slice(1)] = decodeURIComponent(part)
+      } catch {
+        return false
+      }
+      return true
+    })
+    if (ok) return { handler, params }
+  }
+  return null
 }
 
 async function readBody(req: IncomingMessage, maxBytes: number): Promise<unknown> {
@@ -88,10 +117,11 @@ export function startJsonServer(options: JsonServerOptions): Promise<RunningServ
       try {
         const url = new URL(req.url ?? '/', 'http://localhost')
         const method = (req.method ?? 'GET').toUpperCase()
-        const handler = routes[`${method} ${url.pathname}`]
-        if (!handler) throw new HttpError(404, 'not_found', 'not found')
+        const matched = matchRoute(routes, method, url.pathname)
+        if (!matched) throw new HttpError(404, 'not_found', 'not found')
         const body = method === 'GET' || method === 'HEAD' ? undefined : await readBody(req, maxBody)
-        const result = await handler({
+        const result = await matched.handler({
+          params: matched.params,
           method,
           path: url.pathname,
           query: url.searchParams,

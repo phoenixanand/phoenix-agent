@@ -136,9 +136,12 @@ describe('null values are rejected where they are needed', () => {
     assert.throws(() => requireRegistries(NETWORKS.local), ConfigError)
     assert.throws(() => requireX402(NETWORKS.local), ConfigError)
   })
-  test('Arc x402 stays off until its facilitator is verified', () => {
-    assert.throws(() => requireX402(NETWORKS['arc-testnet']), ConfigError)
-    assert.equal(capabilities(NETWORKS['arc-testnet']).x402, false)
+  test('Arc x402 resolves to the testnet Gateway facilitator', () => {
+    const x = requireX402(NETWORKS['arc-testnet'])
+    assert.equal(x.kind, 'gateway-nanopayments')
+    assert.equal(x.network, 'eip155:5042002')
+    assert.equal(x.facilitatorUrl, 'https://gateway-api-testnet.circle.com')
+    assert.equal(capabilities(NETWORKS['arc-testnet']).x402, true)
   })
   test('payment asset resolves per network', () => {
     const arc = requirePaymentAsset(NETWORKS['arc-testnet'])

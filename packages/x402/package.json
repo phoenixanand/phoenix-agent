@@ -1,0 +1,8 @@
+{
+  "name": "@phoenix/x402",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A guarded buyer for x402 payments through Circle Gateway: it refuses the wrong network, a high price, a denied seller and an overspent session.",
+  "dependencies": { "viem": "2.57.5", "@circle-fin/x402-batching": "4.0.0" }
+}

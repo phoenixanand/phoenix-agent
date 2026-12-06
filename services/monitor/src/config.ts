@@ -57,7 +57,7 @@ export function loadMonitorConfig(env: Env): MonitorConfig {
     email: smtp && from && to ? { smtpUrl: smtp, from, to } : null,
     settings: {
       maxLogRange: envInt(env, 'MONITOR_MAX_LOG_RANGE', cfg.rpc.maxLogRange, { min: 1 }),
-      infoMin: infoMin as bigint,
+      infoMin: infoMin,
       alertMaxAgeSeconds: envInt(env, 'MONITOR_ALERT_MAX_AGE_SECONDS', 86_400, { min: 1 }),
       autoFreeze: {
         enabled: envBool(env, 'AUTOFREEZE_ENABLED', true),

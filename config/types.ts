@@ -72,4 +72,6 @@ export interface NetworkConfig {
   x402: X402Config | null
   rpc: RpcLimits
   faucetUrl: string | null
+  /** Hedera mirror node REST address, for networks whose accounts are looked up by id. Null elsewhere. */
+  mirrorNodeUrl: string | null
 }
