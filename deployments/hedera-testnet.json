@@ -1,0 +1,31 @@
+{
+  "network": "hedera-testnet",
+  "chainId": 296,
+  "kind": "native",
+  "vault": "0x40569110ce5977dba695ec90f086c75834312cf8",
+  "owner": "0x549748Fa715A6639c143f33D94f335ebfB8bA19f",
+  "operator": "0xCd0A4015FCf356b71B5d8C257DeC25d1d29aeD82",
+  "guardian": "0xBEee6CCCbD3F9096Fc55148eB48e02C13923b7b5",
+  "token": null,
+  "unitScale": "1",
+  "deployTxHash": "0xb57605dcaefd8c0cbbe1e772cbcb9c85bbd9414947d26f0ac35ff6f4544d9edb",
+  "blockNumber": "44007359",
+  "deployedAt": "2026-12-06T14:12:31.189Z",
+  "settings": {
+    "ceiling": "1",
+    "hourlyCap": "2",
+    "dailyCap": "5",
+    "sessionExpiry": 1797171138,
+    "categories": [
+      {
+        "name": "api-calls",
+        "cap": "3"
+      }
+    ],
+    "payees": []
+  },
+  "links": {
+    "vault": "https://hashscan.io/testnet/contract/0x40569110ce5977dba695ec90f086c75834312cf8",
+    "deployTx": "https://hashscan.io/testnet/transaction/0xb57605dcaefd8c0cbbe1e772cbcb9c85bbd9414947d26f0ac35ff6f4544d9edb"
+  }
+}

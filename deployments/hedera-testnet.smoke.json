@@ -1,0 +1,63 @@
+{
+  "network": "hedera-testnet",
+  "vault": "0x40569110ce5977dba695ec90f086c75834312cf8",
+  "ranAt": "2026-12-06T14:13:26.610Z",
+  "steps": [
+    {
+      "name": "allow test payee",
+      "ok": true,
+      "detail": "0x549748Fa715A6639c143f33D94f335ebfB8bA19f",
+      "txHash": "0x6d99c5c98d774fcf159418665414c678a9387a0f758629ed804e2646852cacf5"
+    },
+    {
+      "name": "fund vault",
+      "ok": true,
+      "detail": "0.1 x 4",
+      "txHash": "0xc5f253e7b710f06b562056eabb367ded89d4912d935849eac9e90a1c4923f917"
+    },
+    {
+      "name": "pay within limits",
+      "ok": true,
+      "detail": "vault balance fell by 0.1",
+      "txHash": "0x956de1fd6ebdbc3ded6202ab63b4ed5473225c2bfd5b9ec979511c4ee707509f"
+    },
+    {
+      "name": "payment above the ceiling",
+      "ok": true,
+      "detail": "refused with AboveCeiling"
+    },
+    {
+      "name": "unknown category",
+      "ok": true,
+      "detail": "refused with UnknownCategory"
+    },
+    {
+      "name": "payee not on the allowlist",
+      "ok": true,
+      "detail": "refused with PayeeNotAllowed"
+    },
+    {
+      "name": "guardian freezes the vault",
+      "ok": true,
+      "detail": "frozen",
+      "txHash": "0xeb19b9b5813795f7c6f9336824488486c63f067c7d0841e78e18aaef6d2e8ced"
+    },
+    {
+      "name": "payment while frozen",
+      "ok": true,
+      "detail": "refused with VaultFrozen"
+    },
+    {
+      "name": "owner unfreezes the vault",
+      "ok": true,
+      "detail": "unfrozen",
+      "txHash": "0x43806676f0d15849bf0d853d80ff362613ed2095bcb4c712a336fa8792e16de7"
+    },
+    {
+      "name": "pay after unfreeze",
+      "ok": true,
+      "detail": "accepted",
+      "txHash": "0xcb9530be10d35eea8d7f671ec6527a3af12c04a051aa03aa82ae8c1febb43fb3"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@phoenix/monitor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Watches the vault's events, sends alerts, auto-freezes on anomalies, and exposes a protected freeze endpoint.",
+  "dependencies": { "viem": "2.57.5", "nodemailer": "*" }
+}

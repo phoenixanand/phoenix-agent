@@ -1,0 +1,31 @@
+{
+  "network": "arc-testnet",
+  "chainId": 5042002,
+  "kind": "erc20",
+  "vault": "0x7b77572fd8fbe715c5b4973192e8d41ba4bedbe2",
+  "owner": "0x549748Fa715A6639c143f33D94f335ebfB8bA19f",
+  "operator": "0xCd0A4015FCf356b71B5d8C257DeC25d1d29aeD82",
+  "guardian": "0xBEee6CCCbD3F9096Fc55148eB48e02C13923b7b5",
+  "token": "0x3600000000000000000000000000000000000000",
+  "unitScale": null,
+  "deployTxHash": "0xe494670ae2d9a00d3783fce7224494ee6ca4b28f825dd9a323fb5b6bff15262a",
+  "blockNumber": "75919868",
+  "deployedAt": "2026-12-06T14:07:14.725Z",
+  "settings": {
+    "ceiling": "5",
+    "hourlyCap": "10",
+    "dailyCap": "15",
+    "sessionExpiry": 1797170817,
+    "categories": [
+      {
+        "name": "api-calls",
+        "cap": "15"
+      }
+    ],
+    "payees": []
+  },
+  "links": {
+    "vault": "https://explorer.testnet.arc.io/address/0x7b77572fd8fbe715c5b4973192e8d41ba4bedbe2",
+    "deployTx": "https://explorer.testnet.arc.io/tx/0xe494670ae2d9a00d3783fce7224494ee6ca4b28f825dd9a323fb5b6bff15262a"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "ceiling": "5",
+  "hourlyCap": "10",
+  "dailyCap": "15",
+  "sessionDays": 7,
+  "categories": [{ "name": "api-calls", "cap": "15" }],
+  "payees": []
+}

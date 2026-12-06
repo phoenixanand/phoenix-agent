@@ -1,0 +1,8 @@
+{
+  "name": "@phoenix/common",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "description": "Small shared helpers for the Phoenix services: HTTP server, JSON store, redacting logger, rate limiter, env parsing."
+}

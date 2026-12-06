@@ -1,0 +1,21 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+recovery_file*
+.circle/
+contracts/out
+contracts/cache
+contracts/broadcast
+contracts/test/generated
+.phoenix-state/
+traces.jsonl
+console.jsonl
+*.log
+.DS_Store
+
+# service state
+services/*/.state/
